@@ -58,7 +58,7 @@ const Navbar = () => {
                 scrolled ? "text-gray-700" : "text-white/90"
               )}>
                 <User className="h-4 w-4" />
-                <span>{user.email}</span>
+                <span>{'username' in user ? user.username : user.email}</span>
               </div>
               <Link 
                 to="/game" 

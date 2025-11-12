@@ -6,6 +6,8 @@ import GameManager from '@/config/games';
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthComponent } from './auth/AuthComponent';
+import { SimpleAuth } from './auth/SimpleAuth';
+import { AUTH_MODE } from '@/config/auth';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 const Hero = () => {
@@ -111,7 +113,15 @@ const Hero = () => {
       <Dialog open={showAuth} onOpenChange={setShowAuth}>
         <DialogContent className="sm:max-w-[600px] p-0 gap-0 border-0 bg-transparent shadow-none">
           <div className="relative">
-            <AuthComponent redirectTo={window.location.href} />
+            {AUTH_MODE === 'simple' ? (
+              <SimpleAuth
+                isModal={true}
+                onClose={() => setShowAuth(false)}
+                onSuccess={() => setShowAuth(false)}
+              />
+            ) : (
+              <AuthComponent redirectTo={window.location.href} />
+            )}
           </div>
         </DialogContent>
       </Dialog>
